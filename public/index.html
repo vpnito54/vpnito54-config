@@ -1,110 +1,79 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="fa" dir="rtl">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>VPNITO54 | کانفیگ عمومی</title>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#050b1b">
+<title>VPNITO54 | مرکز اشتراک</title>
 <style>
-*{box-sizing:border-box}
-body{margin:0;background:#071522;color:#eaf7fb;font-family:Tahoma,Arial,sans-serif}
-header{text-align:center;padding:25px 12px;background:linear-gradient(160deg,#071522,#12364a);border-bottom:1px solid #24475a}
-.logo{font-size:30px;font-weight:bold;color:#39d6c5}
-header p{color:#a9c5d2;font-size:13px}
-.container{max-width:850px;margin:auto;padding:16px}
-.notice{background:#332a16;color:#ffe4a0;padding:13px;border-radius:12px;font-size:12px;line-height:2}
-.tabs{display:flex;gap:8px;overflow-x:auto;margin:18px 0;padding-bottom:8px}
-.tab{white-space:nowrap;border:1px solid #315164;background:#102738;color:#d9edf5;padding:10px 14px;border-radius:20px;cursor:pointer}
-.tab.active{background:#16a99c;color:#001c20;border-color:#16a99c}
-.info{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;color:#a9c5d2;font-size:13px;margin:12px 0}
-.card{background:#102638;border:1px solid #24475a;border-radius:13px;padding:13px;margin:11px 0}
-.cardtop{display:flex;justify-content:space-between;gap:8px;align-items:center}
-.type{color:#43d9c8;font-weight:bold}
-.source{font-size:11px;color:#91aebc}
-.config{direction:ltr;text-align:left;overflow-wrap:anywhere;background:#071722;padding:10px;border-radius:8px;margin:12px 0;font-size:11px;color:#c5e4ef;max-height:85px;overflow:auto}
-button{border:0;border-radius:9px;padding:10px 14px;background:#16a99c;color:#001c20;font-weight:bold;cursor:pointer}
-.secondary{background:#25475a;color:#eaf7fb}
-#status{text-align:center;color:#a9c5d2;padding:20px}
-footer{text-align:center;color:#8aa7b6;padding:25px;font-size:12px}
-a{color:#43d9c8;text-decoration:none}
-</style>
-</head>
-<body>
-<header>
-<div class="logo">VPNITO54</div>
-<p>مرکز دریافت کانفیگ‌های عمومی VPN</p>
-<a href="https://t.me/vpnito54">عضویت در کانال تلگرام</a>
-</header>
-<div class="container">
-<div class="notice">⚠️ کانفیگ‌ها از منابع عمومی و اشخاص ثالث دریافت می‌شوند و متعلق به VPNITO54 نیستند. امنیت و فعال بودن آن‌ها تضمین نمی‌شود. برای بانک، ایمیل و اطلاعات حساس استفاده نکنید.</div>
-<div class="tabs" id="tabs">
-<button class="tab active" data-type="all">همه</button>
-<button class="tab" data-type="vless">VLESS</button>
-<button class="tab" data-type="vmess">VMess</button>
-<button class="tab" data-type="trojan">Trojan</button>
-<button class="tab" data-type="ss">Shadowsocks</button>
-</div>
-<div class="info"><span id="count">تعداد: ۰</span><button class="secondary" onclick="loadConfigs()">بارگذاری مجدد</button></div>
-<div id="status">در حال دریافت کانفیگ‌ها...</div>
-<div id="configs"></div>
-<footer>VPNITO54 — منابع عمومی کانفیگ<br><br><a href="https://t.me/vpnito54">Telegram: @vpnito54</a></footer>
-</div>
+:root{--bg:#050a18;--panel:#0b1730;--line:#164c91;--cyan:#12d9ff;--blue:#168bff;--purple:#8b45ff;--txt:#eef6ff;--muted:#9bb2d0}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -15%,#123b78 0,transparent 48%),linear-gradient(180deg,#050a18,#071126 55%,#050817);color:var(--txt);font-family:Tahoma,Arial,sans-serif;min-height:100vh}
+.wrap{max-width:980px;margin:auto;padding:22px 14px 36px}.hero{text-align:center;padding:24px 10px 20px;position:relative}
+.logo{font-size:clamp(38px,8vw,68px);font-weight:900;letter-spacing:1px;text-shadow:0 0 18px #138cff,0 0 35px #0bdcff}.logo span{color:var(--cyan)}.crown{font-size:24px;color:#ffd65a}.sub{color:#c6d9f3;letter-spacing:3px;font-size:12px;margin-top:8px}
+.panel{background:linear-gradient(145deg,rgba(13,35,72,.94),rgba(5,13,31,.96));border:1px solid #1766b4;border-radius:22px;padding:17px;margin:14px 0;box-shadow:0 0 22px #006dff20,inset 0 0 25px #0b5db51c}
+.section-title{font-size:20px;font-weight:800;text-align:center;margin:3px 0 15px;color:#fff}.section-title small{display:block;color:var(--muted);font-size:12px;font-weight:400;margin-top:7px}
+.subgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.subbtn{display:flex;align-items:center;justify-content:space-between;gap:8px;text-align:right;background:linear-gradient(110deg,#0d2b58,#09172f);border:1px solid #286bc0;border-radius:15px;padding:13px;color:white;cursor:pointer;min-height:68px}
+.subbtn:active,.copy:active{transform:scale(.98)}.subbtn b{font-size:15px}.subbtn small{display:block;color:#a9c5e8;font-size:11px;margin-top:5px}.subbtn .ico{font-size:24px;color:var(--cyan)}
+.tools{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:12px}.search{flex:1;min-width:170px;background:#061126;border:1px solid #23538a;color:white;border-radius:12px;padding:12px;font:inherit}.count{color:#9fc4e9;font-size:12px;align-self:center}
+.tabs{display:flex;gap:7px;overflow:auto;padding:3px 1px 12px}.tab{white-space:nowrap;border:1px solid #244e80;background:#0a1932;color:#b9d1ef;border-radius:20px;padding:9px 14px;cursor:pointer;font:inherit;font-size:12px}.tab.active{background:linear-gradient(90deg,#087ad7,#5534ba);color:white;border-color:#21d7ff}
+.list{display:grid;gap:9px}.config{display:flex;align-items:center;gap:10px;background:linear-gradient(100deg,#0a1a36,#081329);border:1px solid #183d6d;border-radius:14px;padding:11px}.flag{font-size:25px;min-width:34px;text-align:center}.info{min-width:0;flex:1}.name{font-weight:700;font-size:13px;overflow-wrap:anywhere}.meta{font-size:11px;color:#91afd2;margin-top:5px;direction:ltr;text-align:right}.copy{border:0;border-radius:10px;padding:10px 12px;background:linear-gradient(135deg,#087fe9,#05badb);color:white;font-weight:700;cursor:pointer;font:inherit;font-size:12px;white-space:nowrap}
+.empty{text-align:center;color:#a9c1df;padding:28px 8px}.more{display:block;margin:15px auto 0;background:#101f3e;color:#bcd8fa;border:1px solid #25568e;border-radius:12px;padding:10px 18px;font:inherit;cursor:pointer}
+footer{text-align:center;padding:24px 8px;color:#13dfff;font-size:19px;font-weight:bold}footer small{display:block;color:#a8bedb;font-size:11px;letter-spacing:3px;margin-top:12px}
+.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#0b9eaa;color:white;padding:10px 17px;border-radius:12px;opacity:0;pointer-events:none;transition:.2s}.toast.show{opacity:1}
+@media(max-width:520px){.subgrid{grid-template-columns:1fr}.panel{padding:13px}.config{gap:7px}.copy{padding:9px}.logo{font-size:42px}}
+</style></head>
+<body><main class="wrap">
+<header class="hero"><div class="crown">♛</div><div class="logo">VPNITO<span>54</span></div><div class="sub">PREMIUM SUBSCRIPTION CENTER</div></header>
+<section class="panel"><div class="section-title">لینک‌های اشتراک<small>کانفیگ‌ها را بر اساس نوع پروتکل دریافت کنید</small></div>
+<div class="subgrid">
+<button class="subbtn" data-sub="all"><span><b>اشتراک کامل</b><small>تمام کانفیگ‌های موجود</small></span><span class="ico">▤</span></button>
+<button class="subbtn" data-sub="vless"><span><b>VLESS</b><small>اشتراک مخصوص VLESS</small></span><span class="ico">ϟ</span></button>
+<button class="subbtn" data-sub="vmess"><span><b>VMess</b><small>اشتراک مخصوص VMess</small></span><span class="ico">▣</span></button>
+<button class="subbtn" data-sub="trojan"><span><b>Trojan</b><small>اشتراک مخصوص Trojan</small></span><span class="ico">⬡</span></button>
+<button class="subbtn" data-sub="ss"><span><b>Shadowsocks</b><small>اشتراک مخصوص Shadowsocks</small></span><span class="ico">🔒</span></button>
+<button class="subbtn" data-sub="fast"><span><b>منتخب</b><small>فهرست منتخب برای دریافت</small></span><span class="ico">★</span></button>
+</div></section>
+<section class="panel"><div class="section-title">کانفیگ‌های تکی<small>پرچم کشور سرور در کنار هر کانفیگ نمایش داده می‌شود</small></div>
+<div class="tools"><input class="search" id="search" placeholder="جست‌وجوی کشور یا نوع کانفیگ…"><span class="count" id="count">در حال دریافت کانفیگ‌ها…</span></div>
+<div class="tabs" id="tabs"><button class="tab active" data-filter="all">همه</button><button class="tab" data-filter="vless">VLESS</button><button class="tab" data-filter="vmess">VMess</button><button class="tab" data-filter="trojan">Trojan</button><button class="tab" data-filter="ss">Shadowsocks</button></div>
+<div class="list" id="list"><div class="empty">در حال دریافت کانفیگ‌ها…</div></div><button class="more" id="more" hidden>نمایش موارد بیشتر</button>
+</section>
+<footer>✈ @vpnito54<small>FAST • SECURE • SIMPLE</small></footer>
+</main><div class="toast" id="toast">کپی شد</div>
 <script>
 const SOURCES=[
-{name:"OpenRay",url:"https://raw.githubusercontent.com/sakha1370/OpenRay/main/output/all_valid_proxies.txt"},
-{name:"0xRadikal",url:"https://raw.githubusercontent.com/0xRadikal/Free-v2ray-Configs/main/verified/configs.txt"}
+'https://raw.githubusercontent.com/sakha1370/OpenRay/main/output/all_valid_proxies.txt',
+'https://raw.githubusercontent.com/0xRadikal/Free-v2ray-Configs/main/verified/configs.txt',
+'https://raw.githubusercontent.com/roosterkid/openproxylist/main/V2RAY_RAW.txt',
+'https://raw.githubusercontent.com/ByeWhiteLists/ByeWhiteLists2/refs/heads/main/ByeWhiteLists2.txt',
+'https://raw.githubusercontent.com/pie-with-jam/5ubscrpt10n-Reborn/main/mini/m1n1-5ub-16.txt',
+'https://raw.githubusercontent.com/youfoundamin/V2rayCollector/main/mixed_iran.txt',
+'https://raw.githubusercontent.com/acymz/AutoVPN/refs/heads/main/data/V2.txt',
+'https://raw.githubusercontent.com/CidVpn/cid-vpn-config/refs/heads/main/general.txt',
+'https://raw.githubusercontent.com/wuqb2i4f/xray-config-toolkit/main/output/base64/mix-uri',
+'https://raw.githubusercontent.com/NiREvil/vless/refs/heads/main/sub/SSTime',
+'https://raw.githubusercontent.com/F0rc3Run/F0rc3Run/refs/heads/main/Best-Results/proxies.txt',
+'https://raw.githubusercontent.com/Danialsamadi/v2go/refs/heads/main/AllConfigsSub.txt',
+'https://raw.githubusercontent.com/itsyebekhe/PSG/main/config.txt',
+'https://raw.githubusercontent.com/moneyfly1/collectSub/refs/heads/main/config_all_merged_nodes.txt',
+'https://raw.githubusercontent.com/AzadNetCH/Clash/main/AzadNet.txt',
+'https://raw.githubusercontent.com/Stinsonysm/GO_V2rayCollector/refs/heads/main/mixed_iran.txt'
 ];
-let allConfigs=[],currentType="all";
-function decodeBase64(text){
-try{let clean=text.replace(/\s/g,"").replace(/-/g,"+").replace(/_/g,"/");while(clean.length%4)clean+="=";return decodeURIComponent(escape(atob(clean)))}catch(e){return ""}
-}
-function getLines(raw){
-let text=raw.replace(/^\uFEFF/,"");
-if(!/(vless|vmess|trojan|ss):\/\//i.test(text)){const decoded=decodeBase64(text);if(decoded)text=decoded}
-return text.split(/\r?\n/).map(x=>x.trim()).filter(Boolean)
-}
-function detectType(line){const m=line.match(/^(vless|vmess|trojan|ss):\/\//i);return m?m[1].toLowerCase():null}
-async function loadConfigs(){
-const status=document.getElementById("status");status.textContent="در حال دریافت کانفیگ‌ها...";
-document.getElementById("configs").innerHTML="";allConfigs=[];
-let failed=0;
-const results=await Promise.all(SOURCES.map(async source=>{
-try{const response=await fetch(source.url,{cache:"no-store"});if(!response.ok)throw Error();return{source,lines:getLines(await response.text())}}
-catch(e){failed++;return{source,lines:[]}}
-}));
-const seen=new Set();
-for(const result of results)for(const line of result.lines){
-const type=detectType(line);if(!type)continue;
-const key=line.replace(/\s/g,"");if(seen.has(key))continue;seen.add(key);
-allConfigs.push({line,type,source:result.source.name});
-}
-status.textContent=allConfigs.length?"دریافت اطلاعات انجام شد.":failed===SOURCES.length?"دریافت منابع ناموفق بود؛ ممکن است محدودیت مرورگر یا منبع وجود داشته باشد.":"در منابع فعلاً کانفیگی پیدا نشد.";
-render();
-}
-function render(){
-const list=document.getElementById("configs");list.innerHTML="";
-const filtered=allConfigs.filter(x=>currentType==="all"||x.type===currentType);
-document.getElementById("count").textContent="تعداد: "+filtered.length;
-if(!filtered.length){const empty=document.createElement("div");empty.id="status";empty.textContent="در این دسته کانفیگی پیدا نشد.";list.appendChild(empty);return}
-filtered.slice(0,150).forEach(item=>{
-const card=document.createElement("div");card.className="card";
-const top=document.createElement("div");top.className="cardtop";
-const type=document.createElement("span");type.className="type";type.textContent=item.type.toUpperCase();
-const source=document.createElement("span");source.className="source";source.textContent="منبع: "+item.source;
-top.append(type,source);
-const config=document.createElement("div");config.className="config";config.textContent=item.line;
-const copy=document.createElement("button");copy.textContent="کپی کانفیگ";copy.onclick=()=>copyConfig(item.line,copy);
-card.append(top,config,copy);list.appendChild(card);
-});
-}
-async function copyConfig(value,button){
-try{await navigator.clipboard.writeText(value);button.textContent="کپی شد ✓"}
-catch(e){const area=document.createElement("textarea");area.value=value;document.body.appendChild(area);area.select();try{document.execCommand("copy");button.textContent="کپی شد ✓"}catch(err){button.textContent="کپی نشد"}area.remove()}
-setTimeout(()=>button.textContent="کپی کانفیگ",1800);
-}
-document.querySelectorAll(".tab").forEach(button=>button.addEventListener("click",()=>{
-document.querySelectorAll(".tab").forEach(x=>x.classList.remove("active"));button.classList.add("active");currentType=button.dataset.type;render();
-}));
-loadConfigs();
-</script>
-</body>
-</html>
+let configs=[], filtered=[], shown=0, active='all';
+const $=s=>document.querySelector(s);
+function decode(s){try{let x=s.replace(/\s/g,'');if(!/^[A-Za-z0-9+/=]+$/.test(x)||x.length<24)return s;let p=atob(x);return p.includes('://')?p:s}catch{return s}}
+function parse(raw){let t=decode(raw),m=t.match(/(?:vless|vmess|trojan|ss|shadowsocks):\/\/[^\s"'<>]+/gi)||[];return m}
+function proto(u){let p=u.slice(0,u.indexOf('://')).toLowerCase();return p==='shadowsocks'?'ss':p}
+function host(u){try{let s=u.split('://')[1];if(u.startsWith('vmess://')){let j=JSON.parse(atob(s.split('#')[0]));return j.add||''}if(u.startsWith('ss://')&&s.includes('@'))s=s.split('@').pop();return s.split(/[/?#:@]/)[0]}catch{return ''}}
+function b64(s){return btoa(unescape(encodeURIComponent(s)))}
+function toast(s){$('#toast').textContent=s;$('#toast').classList.add('show');setTimeout(()=>$('#toast').classList.remove('show'),1600)}
+async function country(ip){if(!ip)return ['🌐','نامشخص'];try{let r=await fetch('https://ipwho.is/'+encodeURIComponent(ip));let j=await r.json();if(j.success&&j.country_code){let f=[...j.country_code.toUpperCase()].map(c=>String.fromCodePoint(c.charCodeAt(0)+127397)).join('');return [f,j.country||j.country_code]}}catch{}return ['🌐','نامشخص']}
+function render(){let q=$('#search').value.trim().toLowerCase();filtered=configs.filter(c=>(active==='all'||c.type===active)&&(!q||(c.country+' '+c.type+' '+c.host).toLowerCase().includes(q)));shown=0;$('#count').textContent=filtered.length.toLocaleString('fa-IR')+' کانفیگ';$('#list').innerHTML='';more()}
+function more(){let batch=filtered.slice(shown,shown+40);batch.forEach(c=>{let el=document.createElement('div');el.className='config';let flag=document.createElement('div');flag.className='flag';flag.textContent=c.flag;let info=document.createElement('div');info.className='info';let name=document.createElement('div');name.className='name';name.textContent='VPNITO54 • '+c.type.toUpperCase();let meta=document.createElement('div');meta.className='meta';meta.textContent=c.country+' · '+c.host;info.append(name,meta);let btn=document.createElement('button');btn.className='copy';btn.textContent='کپی کانفیگ';btn.onclick=()=>copy(c.uri);el.append(flag,info,btn);$('#list').append(el)});shown+=batch.length;$('#more').hidden=shown>=filtered.length;if(!filtered.length)$('#list').innerHTML='<div class="empty">کانفیگی برای نمایش پیدا نشد</div>'}
+async function copy(s){try{await navigator.clipboard.writeText(s);toast('کانفیگ کپی شد')}catch{toast('امکان کپی در این مرورگر فراهم نیست')}}
+async function load(){let results=await Promise.allSettled(SOURCES.map(async u=>{let r=await fetch(u,{cache:'no-store'});if(!r.ok)throw 0;return parse(await r.text())}));let seen=new Set(),arr=[];results.forEach(x=>{if(x.status!=='fulfilled')return;x.value.forEach(uri=>{if(seen.has(uri))return;seen.add(uri);let h=host(uri);if(!h)return;arr.push({uri,type:proto(uri),host:h,flag:'🌐',country:'در حال تشخیص کشور'})})});configs=arr;render();let unique=[...new Set(arr.map(x=>x.host))];let map={};await Promise.all(unique.map(async h=>map[h]=await country(h)));configs.forEach(c=>{let v=map[c.host]||['🌐','نامشخص'];c.flag=v[0];c.country=v[1]});render();if(!configs.length)$('#count').textContent='فعلاً کانفیگی دریافت نشد'}
+$('#tabs').addEventListener('click',e=>{let b=e.target.closest('button[data-filter]');if(!b)return;active=b.dataset.filter;document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x===b));render()});
+$('#search').addEventListener('input',render);$('#more').onclick=more;
+document.querySelectorAll('[data-sub]').forEach(b=>b.onclick=()=>{let type=b.dataset.sub;let rows=configs.filter(c=>type==='all'||(type==='fast'?c.type==='vless'||c.type==='vmess':c.type===type));if(!rows.length){toast('هنوز کانفیگی برای این بخش دریافت نشده');return}copy(b64(rows.map(c=>c.uri).join('\n')))});
+load();setInterval(load,15*60*1000);
+</script></body></html>
