@@ -3,7 +3,7 @@
   "name": "vpnito54-site",
   "compatibility_date": "2026-12-12",
   "assets": {
-    "directory": ".",
+    "directory": "public",
     "not_found_handling": "single-page-application"
   }
 }
